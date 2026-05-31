@@ -20,6 +20,7 @@ import AudioController from './components/AudioController.jsx'
 import NavigationOverlay from './components/NavigationOverlay.jsx'
 import StoryOverlay from './components/StoryOverlay.jsx'
 import ProjectModal from './components/ProjectModal.jsx'
+import Boat from './three/Boat.jsx'
 
 
 // ─── Darshini's Project Data ────────────────────────────────────────────────
@@ -114,6 +115,16 @@ export default function App() {
   const [visibleStorySection, setVisibleStorySection] = useState('hero')
   const [activeProject, setActiveProject] = useState(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   // Calculate correct heights dynamically to ensure trees sit perfectly on the terrain surface
   const positionedTrees = useMemo(() => {
@@ -198,6 +209,18 @@ export default function App() {
           {/* Winding animated river in the background */}
           <River />
 
+          {/* Four wooden boats — arranged in a 2x2 staggered formation */}
+          {/* Front row (closer, narrower spacing) */}
+          <Boat position={isMobile ? [-3.8, -5.1, -57] : [-6, -5.1, -57]} phaseOffset={0.0}
+            linkData={{ emoji: '💻', label: 'GitHub',   href: 'https://github.com/darshinikanaparthi2709-hu' }} />
+          <Boat position={isMobile ? [3.8, -5.1, -57] : [6, -5.1, -57]} phaseOffset={1.6}
+            linkData={{ emoji: '🔗', label: 'LinkedIn', href: 'https://www.linkedin.com/in/darshini-kanaparthi-1570b637a/' }} />
+          {/* Back row (further back, wider spacing to avoid blocking) */}
+          <Boat position={isMobile ? [-7.5, -5.1, -64] : [-11, -5.1, -64]} phaseOffset={3.2}
+            linkData={{ emoji: '🐦', label: 'Twitter',  href: 'https://twitter.com' }} />
+          <Boat position={isMobile ? [7.5, -5.1, -64] : [11, -5.1, -64]} phaseOffset={4.8}
+            linkData={{ emoji: '📧', label: 'Email',    href: 'mailto:darshinikanaparthi2709@gmail.com' }} />
+
           {/* Smooth rolling hills + 800 swaying grass blades */}
           <Hills />
 
@@ -262,10 +285,10 @@ export default function App() {
         <section className="scroll-section" />
 
         {/* Section 4 – Contact */}
-        <section className="scroll-section flex items-center justify-center px-6 pointer-none">
-          <div className="pointer-auto w-full max-w-md flex flex-col items-center gap-6 mt-12">
+        <section className="scroll-section flex items-start pt-14 md:items-center md:pt-0 justify-center px-6 pointer-none">
+          <div className="pointer-auto w-full max-w-md flex flex-col items-center gap-6 mt-6 md:mt-12">
             {/* Glass backdrop card */}
-            <div className="glass-card w-full rounded-2xl px-8 py-10 flex flex-col items-center gap-6">
+            <div className="glass-card w-full rounded-2xl px-6 py-8 md:px-8 md:py-10 flex flex-col items-center gap-6">
               {/* Contact Header */}
               <div className="text-center pointer-none">
                 <p className="text-xs uppercase font-bold tracking-widest text-sunlight mb-2">
@@ -279,28 +302,7 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Socials Row */}
-              <div className="flex gap-3 flex-wrap justify-center pointer-auto">
-                {[
-                  { label: 'GitHub', href: 'https://github.com/darshinikanaparthi2709-hu', emoji: '💻' },
-                  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/darshini-kanaparthi-1570b637a/', emoji: '🔗' },
-                  { label: 'Twitter', href: 'https://twitter.com', emoji: '🐦' },
-                  { label: 'Email', href: 'mailto:darshinikanaparthi2709@gmail.com', emoji: '📧' },
-                ].map(({ label, href, emoji }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl
-                               bg-white/5 border border-sage-soft/20 text-xs font-semibold text-cream-light
-                               hover:border-sunlight/40 hover:text-sunlight hover:bg-white/10 transition-all
-                               active:scale-95 shadow-md"
-                  >
-                    <span>{emoji}</span> {label}
-                  </a>
-                ))}
-              </div>
+              {/* Socials now live on the boat sails in the 3D scene */}
             </div>
 
             <p className="text-sage-soft/30 text-[10px] uppercase tracking-widest mt-2 pointer-none">
